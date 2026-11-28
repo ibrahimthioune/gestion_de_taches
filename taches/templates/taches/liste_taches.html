@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des tâches</title>
+    <style>
+        body { font-family: sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; }
+        .actions { margin-bottom: 20px; }
+        .actions a, .tache { padding: 12px; }
+        .actions a { display: inline-block; background: #2563eb; color: white; text-decoration: none; border-radius: 4px; }
+        .tache { border: 1px solid #ddd; border-radius: 6px; margin-bottom: 12px; }
+        .tache h2 { margin: 0 0 8px; }
+        .tache p { margin: 6px 0; }
+        .date { color: #666; font-size: 0.9em; }
+        .success { color: #1b7f3a; }
+    </style>
+</head>
+<body>
+    <h1>Liste des tâches</h1>
+
+    {% for message in messages %}
+        <p class="{{ message.tags }}">{{ message }}</p>
+    {% endfor %}
+
+    <div class="actions">
+        <a href="{% url 'taches:creer_tache' %}">Créer une tâche</a>
+    </div>
+
+    {% if taches %}
+        {% for tache in taches %}
+            <article class="tache">
+                <h2>{{ tache.titre }}</h2>
+                {% if tache.description %}
+                    <p>{{ tache.description }}</p>
+                {% endif %}
+                <p class="date">Créée le {{ tache.date_creation|date:"d/m/Y à H:i" }}</p>
+            </article>
+        {% endfor %}
+    {% else %}
+        <p>Aucune tâche n'a encore été créée.</p>
+    {% endif %}
+</body>
+</html>

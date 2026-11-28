@@ -11,6 +11,7 @@
         button { margin-top: 20px; padding: 10px 20px; cursor: pointer; }
         .success { color: #1b7f3a; }
         .error { color: #c0392b; font-size: 0.9em; }
+        .actions { margin-top: 20px; }
     </style>
 </head>
 <body>
@@ -25,5 +26,9 @@
         {{ form.as_p }}
         <button type="submit">Enregistrer la tâche</button>
     </form>
+
+    <div class="actions">
+        <a href="{% url 'taches:liste_taches' %}">Voir toutes les tâches</a>
+    </div>
 </body>
 </html>
