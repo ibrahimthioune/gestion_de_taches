@@ -7,4 +7,5 @@ app_name = 'taches'
 urlpatterns = [
     path('', views.creer_tache, name='creer_tache'),
     path('taches/', views.liste_taches, name='liste_taches'),
+    path('taches/<int:pk>/modifier/', views.modifier_tache, name='modifier_tache'),
 ]

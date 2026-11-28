@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Créer une tâche</title>
+    <title>{% if tache %}Modifier une tâche{% else %}Créer une tâche{% endif %}</title>
     <style>
         body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; }
         label { display: block; margin-top: 15px; font-weight: bold; }
@@ -15,7 +15,7 @@
     </style>
 </head>
 <body>
-    <h1>Créer une tâche</h1>
+    <h1>{% if tache %}Modifier la tâche{% else %}Créer une tâche{% endif %}</h1>
 
     {% for message in messages %}
         <p class="{{ message.tags }}">{{ message }}</p>
@@ -24,7 +24,7 @@
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
-        <button type="submit">Enregistrer la tâche</button>
+        <button type="submit">{% if tache %}Enregistrer les modifications{% else %}Enregistrer la tâche{% endif %}</button>
     </form>
 
     <div class="actions">
