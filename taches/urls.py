@@ -1,0 +1,9 @@
+from django.urls import path
+
+from . import views
+
+app_name = 'taches'
+
+urlpatterns = [
+    path('', views.creer_tache, name='creer_tache'),
+]
