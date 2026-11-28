@@ -35,6 +35,7 @@
                     <p>{{ tache.description }}</p>
                 {% endif %}
                 <p class="date">Créée le {{ tache.date_creation|date:"d/m/Y à H:i" }}</p>
+                <p><a href="{% url 'taches:modifier_tache' tache.pk %}">Modifier</a></p>
             </article>
         {% endfor %}
     {% else %}

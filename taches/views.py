@@ -1,5 +1,5 @@
 from django.contrib import messages
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import TacheForm
 from .models import Tache
@@ -17,6 +17,25 @@ def creer_tache(request):
         form = TacheForm()
 
     return render(request, 'taches/creer_tache.html', {'form': form})
+
+
+def modifier_tache(request, pk):
+    """Modifie une tâche existante."""
+    tache = get_object_or_404(Tache, pk=pk)
+
+    if request.method == 'POST':
+        form = TacheForm(request.POST, instance=tache)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'La tâche a été modifiée avec succès.')
+            return redirect('taches:liste_taches')
+    else:
+        form = TacheForm(instance=tache)
+
+    return render(request, 'taches/creer_tache.html', {
+        'form': form,
+        'tache': tache,
+    })
 
 
 def liste_taches(request):
