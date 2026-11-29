@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 
 from .forms import TacheForm
 from .models import Tache
@@ -42,3 +43,12 @@ def liste_taches(request):
     """Affiche toutes les tâches, de la plus récente à la plus ancienne."""
     taches = Tache.objects.all().order_by('-date_creation')
     return render(request, 'taches/liste_taches.html', {'taches': taches})
+
+
+@require_POST
+def supprimer_tache(request, pk):
+    """Supprime une tâche existante."""
+    tache = get_object_or_404(Tache, pk=pk)
+    tache.delete()
+    messages.success(request, 'La tâche a été supprimée avec succès.')
+    return redirect('taches:liste_taches')
