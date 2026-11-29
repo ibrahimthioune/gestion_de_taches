@@ -37,6 +37,7 @@
                 {% endif %}
                 <p class="date">Créée le {{ tache.date_creation|date:"d/m/Y à H:i" }}</p>
                 <div class="tache-actions">
+                    <a href="{% url 'taches:detail_tache' tache.pk %}">Détails</a>
                     <a href="{% url 'taches:modifier_tache' tache.pk %}">Modifier</a>
                     <form class="delete" method="post" action="{% url 'taches:supprimer_tache' tache.pk %}" onsubmit="return confirm('Voulez-vous vraiment supprimer cette tâche ?');">
                         {% csrf_token %}
