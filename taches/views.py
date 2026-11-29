@@ -52,3 +52,7 @@ def supprimer_tache(request, pk):
     tache.delete()
     messages.success(request, 'La tâche a été supprimée avec succès.')
     return redirect('taches:liste_taches')
+def detail_tache(request, pk):
+    """Affiche les détails d'une tâche."""
+    tache = get_object_or_404(Tache, pk=pk)
+    return render(request, 'taches/detail_tache.html', {'tache': tache})

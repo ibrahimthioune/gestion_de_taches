@@ -1,0 +1,14 @@
+<h1>{{ tache.titre }}</h1>
+
+<p><strong>Description :</strong>
+{% if tache.description %}
+    {{ tache.description|linebreaksbr }}
+{% else %}
+    Aucune description.
+{% endif %}
+</p>
+
+<p><strong>Créée le :</strong> {{ tache.date_creation|date:"d/m/Y à H:i" }}</p>
+
+<a href="{% url 'taches:modifier_tache' tache.pk %}">Modifier</a>
+<a href="{% url 'taches:liste_taches' %}">Retour à la liste</a>
